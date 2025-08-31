@@ -1,0 +1,120 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.2.2/schema.json",
+	"vcs": { "enabled": false, "clientKind": "git", "useIgnoreFile": false },
+	"files": { "ignoreUnknown": false },
+	"formatter": {
+		"enabled": true,
+		"formatWithErrors": false,
+		"indentStyle": "space",
+		"indentWidth": 2,
+		"lineEnding": "lf",
+		"lineWidth": 80,
+		"attributePosition": "auto",
+		"bracketSameLine": false,
+		"bracketSpacing": true,
+		"expand": "auto",
+		"useEditorconfig": true
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"recommended": false,
+			"complexity": {
+				"noAdjacentSpacesInRegex": "warn",
+				"noCommaOperator": "warn",
+				"noExtraBooleanCast": "warn",
+				"noUselessEscapeInRegex": "warn",
+				"noUselessLoneBlockStatements": "warn",
+				"noUselessUndefinedInitialization": "warn",
+				"noVoid": "warn",
+				"useLiteralKeys": "warn"
+			},
+			"correctness": {
+				"noConstAssign": "error",
+				"noConstantCondition": "off",
+				"noEmptyCharacterClassInRegex": "warn",
+				"noGlobalObjectCalls": "warn",
+				"noInnerDeclarations": "off",
+				"noInvalidUseBeforeDeclaration": "off",
+				"noUndeclaredVariables": "error",
+				"noUnreachable": "error",
+				"noUnusedVariables": "error",
+				"useExhaustiveDependencies": "error",
+				"useHookAtTopLevel": "error",
+				"useIsNan": "warn",
+				"useParseIntRadix": "warn",
+				"useValidTypeof": "warn"
+			},
+			"security": { "noGlobalEval": "error" },
+			"style": {
+				"noNestedTernary": "off",
+				"noYodaExpression": "warn",
+				"useArrayLiterals": "warn",
+				"useBlockStatements": "off",
+				"useCollapsedElseIf": "off",
+				"useConsistentBuiltinInstantiation": "warn",
+				"useDefaultSwitchClause": "off",
+				"useSingleVarDeclarator": "off"
+			},
+			"suspicious": {
+				"noAlert": "warn",
+				"noBitwiseOperators": "warn",
+				"noCatchAssign": "warn",
+				"noCommentText": "error",
+				"noConsole": "off",
+				"noControlCharactersInRegex": "warn",
+				"noDebugger": "warn",
+				"noDoubleEquals": "warn",
+				"noDuplicateClassMembers": "error",
+				"noDuplicateJsxProps": "error",
+				"noDuplicateObjectKeys": "error",
+				"noEmptyBlockStatements": "off",
+				"noFallthroughSwitchClause": "warn",
+				"noFunctionAssign": "warn",
+				"noGlobalAssign": "error",
+				"noLabelVar": "warn",
+				"noOctalEscape": "warn",
+				"noRedeclare": "off",
+				"noSelfCompare": "warn",
+				"noShadowRestrictedNames": "warn",
+				"noSparseArray": "warn",
+				"noWith": "warn",
+				"useGuardForIn": "off"
+			}
+		},
+		"includes": ["**", "!node_modules/", "!lib/"]
+	},
+	"javascript": {
+		"formatter": {
+			"jsxQuoteStyle": "double",
+			"quoteProperties": "asNeeded",
+			"trailingCommas": "es5",
+			"semicolons": "asNeeded",
+			"arrowParentheses": "always",
+			"bracketSameLine": false,
+			"quoteStyle": "single",
+			"attributePosition": "auto",
+			"bracketSpacing": true
+		},
+		"globals": [
+			"setImmediate",
+			"WebSocket",
+			"Blob",
+			"requestAnimationFrame",
+			"Set",
+			"requestIdleCallback",
+			"queueMicrotask",
+			"clearImmediate",
+			"Map",
+			"Promise",
+			"File",
+			"__DEV__"
+		]
+	},
+	"html": { "formatter": { "selfCloseVoidElements": "always" } },
+	"overrides": [{ "includes": ["**/*.snap"] }],
+	"assist": {
+		"enabled": true,
+		"actions": { "source": { "organizeImports": "on" } }
+	}
+}

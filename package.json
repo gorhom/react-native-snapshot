@@ -1,0 +1,117 @@
+{
+  "name": "@gorhom/snapshot",
+  "version": "0.1.0",
+  "description": "Effortlessly capture and render snapshots of views for advance animations.",
+  "main": "./lib/module/index.js",
+  "types": "./lib/typescript/src/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./lib/typescript/src/index.d.ts",
+      "default": "./lib/module/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "ios",
+    "cpp",
+    "*.podspec",
+    "react-native.config.js",
+    "!ios/build",
+    "!android/build",
+    "!android/gradle",
+    "!android/gradlew",
+    "!android/gradlew.bat",
+    "!android/local.properties",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__",
+    "!**/.*"
+  ],
+  "scripts": {
+    "example": "yarn workspace @gorhom/snapshot-example",
+    "test": "jest",
+    "typecheck": "tsc",
+    "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build lib",
+    "prepare": "bob build",
+    "release": "release-it --only-version"
+  },
+  "keywords": ["react-native", "ios", "android"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gorhom/react-native-snapshot.git"
+  },
+  "author": "Mo Gorhom <gorhom.dev@gmail.com> (https://github.com/gorhom)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/gorhom/react-native-snapshot/issues"
+  },
+  "homepage": "https://github.com/gorhom/react-native-snapshot#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.2",
+    "@commitlint/config-conventional": "19.8.1",
+    "@evilmartians/lefthook": "1.12.3",
+    "@react-native-community/cli": "20.0.1",
+    "@react-native/babel-preset": "0.79.2",
+    "@release-it/conventional-changelog": "10.0.1",
+    "@types/react": "19.0.0",
+    "commitlint": "19.8.1",
+    "del-cli": "6.0.0",
+    "react": "19.0.0",
+    "react-native": "0.79.2",
+    "react-native-builder-bob": "0.40.13",
+    "release-it": "19.0.4",
+    "turbo": "1.10.7",
+    "typescript": "5.8.3"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "workspaces": ["example"],
+  "packageManager": "yarn@3.6.1",
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "codegenConfig": {
+    "name": "SnapshotSpec",
+    "type": "all",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "dev.gorhom.snapshot"
+    },
+    "ios": {
+      "componentProvider": {
+        "SnapshotView": "SnapshotView"
+      }
+    }
+  },
+  "create-react-native-library": {
+    "languages": "kotlin-objc",
+    "type": "fabric-view",
+    "version": "0.52.1"
+  }
+}
