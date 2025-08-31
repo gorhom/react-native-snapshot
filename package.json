@@ -1,6 +1,6 @@
 {
   "name": "@gorhom/snapshot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Effortlessly capture and render snapshots of views for advance animations.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -40,7 +40,11 @@
     "prepare": "bob build",
     "release": "release-it --only-version"
   },
-  "keywords": ["react-native", "ios", "android"],
+  "keywords": [
+    "react-native",
+    "ios",
+    "android"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gorhom/react-native-snapshot.git"
@@ -76,7 +80,9 @@
     "react": "*",
     "react-native": "*"
   },
-  "workspaces": ["example"],
+  "workspaces": [
+    "example"
+  ],
   "packageManager": "yarn@3.6.1",
   "react-native-builder-bob": {
     "source": "src",
