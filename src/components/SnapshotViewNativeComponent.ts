@@ -1,11 +1,27 @@
 import type { ViewProps } from 'react-native'
-import type { Int32 } from 'react-native/Libraries/Types/CodegenTypes'
+import type {
+  BubblingEventHandler,
+  Float,
+  Int32,
+} from 'react-native/Libraries/Types/CodegenTypes'
 import codegenNativeCommands from 'react-native/Libraries/Utilities/codegenNativeCommands'
 import codegenNativeComponent, {
   type NativeComponentType,
 } from 'react-native/Libraries/Utilities/codegenNativeComponent'
 
-export interface NativeProps extends ViewProps {}
+type SnapshotEvent = {
+  height: Float
+  width: Float
+}
+
+type SnapshotErrorEvent = {
+  message: string
+}
+
+export interface NativeProps extends Omit<ViewProps, 'children'> {
+  onSnapshot?: BubblingEventHandler<SnapshotEvent>
+  onError?: BubblingEventHandler<SnapshotErrorEvent>
+}
 
 interface NativeCommands {
   snapshot: (

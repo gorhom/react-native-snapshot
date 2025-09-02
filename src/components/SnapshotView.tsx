@@ -1,7 +1,10 @@
-import { useContext, useImperativeHandle, useRef } from 'react'
+import React, { useContext, useImperativeHandle, useRef } from 'react'
 import { findNodeHandle, type View } from 'react-native'
 import { SnapshotContext } from '../contexts/SnapshotContext'
-import SnapshotViewNative, { Commands } from './SnapshotViewNativeComponent'
+import SnapshotViewNative, {
+  Commands,
+  type NativeProps,
+} from './SnapshotViewNativeComponent'
 
 /**
  * Defines the set of methods available for capturing snapshots within the SnapshotView component.
@@ -28,7 +31,7 @@ export type SnapshotViewMethods = {
    *
    * @param sourceRef - A React ref object pointing to the view to snapshot.
    */
-  snapshotByRef(sourceRef: React.RefObject<View | null>): void
+  snapshotByRef(sourceRef: React.RefObject<any>): void
   /**
    * Captures a snapshot of the entire screen.
    */
@@ -36,15 +39,17 @@ export type SnapshotViewMethods = {
 }
 
 export type SnapshotViewProps = {
-  id: string
+  id?: string
   ref?: React.RefObject<SnapshotViewMethods | null>
-} & React.ComponentProps<typeof SnapshotViewNative>
+} & NativeProps
 
 export function SnapshotView({
   id,
   ref: providedRef,
+  // @ts-ignore
+  children: _children,
   ...props
-}: SnapshotViewProps) {
+}: SnapshotViewProps): React.FC<SnapshotViewProps> {
   //#region ref
   const ref = useRef<View>(null)
   //#endregion
@@ -106,5 +111,6 @@ export function SnapshotView({
   )
   //#endregion
 
+  // @ts-ignore
   return <SnapshotViewNative ref={ref} {...props} />
 }

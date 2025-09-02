@@ -1,5 +1,7 @@
 #import "SnapshotView.h"
+#import "SnapshotHelper.h"
 
+#import <React/RCTConversions.h>
 #import <React/RCTBridge+Private.h>
 #import <React/RCTBridge.h>
 #import <React/RCTUIManager.h>
@@ -50,6 +52,11 @@ Class<RCTComponentViewProtocol> SnapshotViewCls(void) {
     [super updateProps:props oldProps:oldProps];
 }
 
+- (void)prepareForRecycle {
+  [_view setBackgroundColor:nil];
+  [super prepareForRecycle];
+}
+
 #pragma MARK - RCTSnapshotViewViewProtocol
 - (void)handleCommand:(const NSString *)commandName
                  args:(const NSArray *)args {
@@ -57,7 +64,6 @@ Class<RCTComponentViewProtocol> SnapshotViewCls(void) {
 }
 
 #pragma MARK - public methods
-
 - (void)snapshot:(NSInteger)sourceNode {
   auto __weak weakSelf = self;
   [[RCTBridge currentBridge].uiManager addUIBlock:^(RCTUIManager *uiManager, NSDictionary<NSNumber *,UIView *> *viewRegistry) {
@@ -68,27 +74,52 @@ Class<RCTComponentViewProtocol> SnapshotViewCls(void) {
     
     UIView *sourceView = [uiManager viewForReactTag:[NSNumber numberWithInteger:sourceNode]];
     if (sourceView == NULL) {
-      NSLog(@"%s faild to locate source view!", __PRETTY_FUNCTION__);
+      [strongSelf emitErrorEventWithMessage:[NSString stringWithFormat:@"failed to locate source node (%d)!", (int)sourceNode]];
       return;
     }
     
-    UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:sourceView.bounds.size];
-    UIImage *snapshotImage = [renderer imageWithActions:^(UIGraphicsImageRendererContext * _Nonnull rendererContext) {
-      [sourceView drawViewHierarchyInRect:sourceView.bounds afterScreenUpdates:true];
-    }];
-
-    [strongSelf->_view setBackgroundColor:[UIColor colorWithPatternImage:snapshotImage]];
+    SnapshotResult *result = [SnapshotHelper snapshotView:sourceView];
+    [strongSelf->_view setBackgroundColor:[UIColor colorWithPatternImage:result.image]];
+    
+    [strongSelf emitSnapshotEventWithWidth:result.width height:result.height];
   }];
 }
 
 - (void)snapshotScreen {
-  UIView * sourceView = [UIScreen.mainScreen snapshotViewAfterScreenUpdates:NO];
-  UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:sourceView.bounds.size];
-  UIImage *snapshotImage = [renderer imageWithActions:^(UIGraphicsImageRendererContext * _Nonnull rendererContext) {
-    [sourceView drawViewHierarchyInRect:sourceView.bounds afterScreenUpdates:true];
+  auto __weak weakSelf = self;
+  [[RCTBridge currentBridge].uiManager addUIBlock:^(RCTUIManager *uiManager,
+                                                    NSDictionary<NSNumber *,UIView *> *viewRegistry) {
+    auto __strong strongSelf = weakSelf;
+    if (!strongSelf) {
+      return;
+    }
+    
+    UIView * sourceView = [UIScreen.mainScreen snapshotViewAfterScreenUpdates:NO];
+    SnapshotResult *result = [SnapshotHelper snapshotView:sourceView];
+    [strongSelf->_view setBackgroundColor:[UIColor colorWithPatternImage:result.image]];
+    
+    [strongSelf emitSnapshotEventWithWidth:result.width height:result.height];
   }];
+}
 
-  [_view setBackgroundColor:[UIColor colorWithPatternImage:snapshotImage]];
+
+#pragma MARK - private
+
+- (const SnapshotViewEventEmitter &)eventEmitter {
+  return static_cast<const SnapshotViewEventEmitter &>(*_eventEmitter);
+}
+
+
+- (void)emitSnapshotEventWithWidth:(float)width height:(float)height {
+  [self eventEmitter].onSnapshot({
+    .width = width,
+    .height = height
+  });
+}
+- (void)emitErrorEventWithMessage:(NSString *)message {
+  [self eventEmitter].onError({
+    .message = RCTStringFromNSString(message)
+  });
 }
 
 @end

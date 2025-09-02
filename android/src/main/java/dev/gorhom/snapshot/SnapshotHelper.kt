@@ -15,15 +15,14 @@ object SnapshotHelper {
    * Captures a snapshot of the given View and returns it as a Bitmap.
    * The resulting bitmap is trimmed to remove any transparent borders.
    * @param source The View to capture.
-   * @return A Bitmap representing the snapshot of the View.
+   * @return A Triple containing the trimmed Bitmap, the original width, and the original height of the snapshot.
    */
-  fun snapshotView(source: View): Bitmap {
+  fun snapshotView(source: View): Triple<Bitmap, Int, Int> {
     val bitmap = createBitmap(source.width, source.height)
-    bitmap.eraseColor(Color.TRANSPARENT)
     val canvas = Canvas(bitmap)
-    canvas.drawColor(Color.TRANSPARENT)
     source.draw(canvas)
-    return trimBitmap(bitmap)
+//    return Triple(trimBitmap(bitmap), source.width, source.height)
+    return Triple(bitmap, source.width, source.height)
   }
 
   /**

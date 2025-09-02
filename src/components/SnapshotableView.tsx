@@ -39,7 +39,7 @@ export function SnapshotableView({
   }, [id, context])
   //#endregion
   return (
-    <View ref={ref} {...rest}>
+    <View ref={ref} {...rest} collapsable={false}>
       {children}
     </View>
   )
