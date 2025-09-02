@@ -1,37 +1,44 @@
-# react-native-snapshot
+# React Native Snapshot
 
-snapshot
+A lightweight, cross-platform Fabric-powered library to effortlessly capture and render snapshots of views for advance animations 📸
 
-## Installation
-
-
-```sh
-npm install react-native-snapshot
-```
-
-
-## Usage
-
-
-```js
-import { SnapshotView } from "react-native-snapshot";
-
-// ...
-
-<SnapshotView color="tomato" />
-```
-
-
-## Contributing
-
-- [Development workflow](CONTRIBUTING.md#development-workflow)
-- [Sending a pull request](CONTRIBUTING.md#sending-a-pull-request)
-- [Code of conduct](CODE_OF_CONDUCT.md)
-
-## License
-
-MIT
+![React Native Snapshot](./preview.gif)
 
 ---
 
-Made with [create-react-native-library](https://github.com/callstack/react-native-builder-bob)
+## Features
+
+> Todo
+
+## Getting Started
+
+### Installation
+
+```shell
+yarn install @gorhom/snapshot
+```
+
+### Usage
+
+```tsx
+import {SnapshotView, SnapshotProvider, SnapshotableView} from '@gorhom/snapshot'
+```
+
+## Author
+
+- [Mo Gorhom](https://gorhom.dev/)
+
+## License
+
+[MIT](./LICENSE)
+
+---
+
+<p align="center">
+  <a href="https://gorhom.dev/#gh-light-mode-only" target="_blank">
+    <img height="18" alt="Mo Gorhom" src="./mogorhom-light.png">
+  </a>
+  <a href="https://gorhom.dev/#gh-dark-mode-only" target="_blank">
+    <img height="18" alt="Mo Gorhom" src="./mogorhom-dark.png">
+  </a>
+</p>

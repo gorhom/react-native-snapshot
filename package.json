@@ -1,7 +1,7 @@
 {
   "name": "@gorhom/snapshot",
   "version": "0.2.0",
-  "description": "Effortlessly capture and render snapshots of views for advance animations.",
+  "description": "A lightweight, cross-platform Fabric-powered library to effortlessly capture and render snapshots of views for advance animations 📸",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
