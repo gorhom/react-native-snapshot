@@ -18,7 +18,7 @@ type SnapshotErrorEvent = {
   message: string
 }
 
-export interface NativeProps extends Omit<ViewProps, 'children'> {
+export interface NativeProps extends ViewProps {
   onSnapshot?: BubblingEventHandler<SnapshotEvent>
   onError?: BubblingEventHandler<SnapshotErrorEvent>
 }
